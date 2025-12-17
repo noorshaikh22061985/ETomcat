@@ -1,0 +1,39 @@
+plugins {
+    id 'org.springframework.boot' version '3.3.5'   // latest 3.3.x
+    id 'io.spring.dependency-management' version '1.1.0'
+    id 'java'
+    id 'war'
+}
+
+group = 'com.demo'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // External Tomcat will provide the servlet container
+    providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+// Task to produce a WAR containing only compiled classes
+war {
+    archiveFileName = 'demo.war'
+
+    // Include only your compiled classes & resources
+    from sourceSets.main.output
+
+    // Exclude all dependencies from WEB-INF/lib
+    classpath = files()
+}
